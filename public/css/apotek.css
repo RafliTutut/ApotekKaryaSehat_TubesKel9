@@ -1,4 +1,4 @@
-:root {
+﻿:root {
     --bg-page: #F8FAF8; /* Alabaster */
     --bg-surface: #FFFFFF;
     --bg-soft-green: #E9F5EE; /* Mint Sage Tint */
@@ -1103,4 +1103,376 @@ body {
 
 .aks-navbar .aks-nav-links {
     flex-wrap: wrap;
+}
+
+/* =================================================================
+   KARTU OBAT KATALOG
+   ================================================================= */
+.aks-product-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.aks-product-thumb {
+    background: #F9FAFB;
+    border-radius: var(--radius-md);
+    height: 170px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    margin-bottom: 14px;
+    overflow: hidden;
+}
+
+.aks-product-thumb img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.aks-product-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.aks-product-title {
+    margin: 0 0 6px;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.aks-product-desc {
+    margin: 0 0 16px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--text-muted);
+}
+
+.aks-product-footer {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-light);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.aks-product-price {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--brand-primary);
+}
+
+.aks-product-btn {
+    padding: 8px 12px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.aks-product-btn-disabled {
+    background: #F3F4F6;
+    color: var(--text-subtle);
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.aks-navbar {
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+.aks-product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    align-items: stretch;
+}
+
+@media (max-width: 900px) {
+    .aks-product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .aks-product-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.aks-product-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 16px;
+}
+
+.aks-product-thumb {
+    background: #F4F6F5;
+    border-radius: var(--radius-md);
+    height: 125px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    margin-bottom: 12px;
+    overflow: hidden;
+}
+
+.aks-product-thumb img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.aks-product-placeholder {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-subtle);
+    background: #FFFFFF;
+    border: 1px dashed var(--border-light);
+    border-radius: var(--radius-sm);
+    padding: 6px 10px;
+}
+
+.aks-product-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.aks-product-title {
+    margin: 0 0 4px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.aks-product-desc {
+    margin: 0 0 14px;
+    font-size: 12.5px;
+    line-height: 1.4;
+    color: var(--text-muted);
+}
+
+.aks-product-footer {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-light);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.aks-product-price {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--brand-primary);
+}
+
+.aks-product-btn {
+    padding: 7px 11px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.aks-catalog-shell {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+    margin-top: 20px;
+}
+
+.aks-filter-sidebar {
+    position: sticky;
+    top: 20px;
+}
+
+.aks-filter-group {
+    margin-bottom: 18px;
+}
+
+.aks-filter-group:last-child {
+    margin-bottom: 0;
+}
+
+.aks-filter-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin: 0 0 10px;
+}
+
+.aks-filter-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-muted);
+    padding: 5px 0;
+    cursor: pointer;
+}
+
+.aks-catalog-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    align-items: stretch;
+}
+
+@media (max-width: 960px) {
+    .aks-catalog-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .aks-filter-sidebar {
+        position: static;
+    }
+
+    .aks-catalog-grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .aks-catalog-grid-3 {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* === Tambahan Gaya Figma (Bagian 7 & 8) === */
+.aks-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+.aks-back-link:hover { color: var(--brand-primary); }
+
+.aks-figma-2col {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.95fr);
+    gap: 24px;
+    align-items: start;
+}
+@media (max-width: 900px) {
+    .aks-figma-2col { grid-template-columns: 1fr; }
+}
+
+.aks-price-hero {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--brand-primary);
+    margin: 8px 0 12px;
+}
+
+.aks-pickup-callout {
+    background: var(--bg-soft-green);
+    border: 1px solid #BBF7D0;
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    margin: 14px 0;
+    font-size: 13px;
+    color: var(--text-main);
+}
+.aks-pickup-callout strong {
+    display: block;
+    color: var(--brand-primary);
+    margin-bottom: 4px;
+}
+
+.aks-stepper-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 16px 22px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-card);
+}
+.aks-step-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    align-items: center;
+}
+.aks-step-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-subtle);
+}
+.aks-step-item.active {
+    color: var(--brand-primary);
+    font-weight: 700;
+}
+
+.aks-info-hero {
+    background: var(--bg-soft-green);
+    border: 1px solid #BBF7D0;
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    margin-bottom: 20px;
+}
+.aks-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+@media (max-width: 768px) {
+    .aks-info-grid { grid-template-columns: 1fr; }
+}
+
+.aks-order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-light);
+    margin-bottom: 12px;
+}
+.aks-footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 24px;
+}
+.aks-footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 8px;
+}
+.aks-footer-links a {
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: none;
+    font-size: 13px;
+}
+.aks-footer-links a:hover { text-decoration: underline; }
+@media (max-width: 768px) {
+    .aks-footer-inner { grid-template-columns: 1fr; }
 }
