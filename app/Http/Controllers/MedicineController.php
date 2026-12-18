@@ -10,7 +10,9 @@ class MedicineController extends Controller
 {
     public function home()
     {
-        return view('home', ['medicines' => Medicine::latest()->take(6)->get()]);
+        return view('home', [
+            'medicines' => Medicine::latest()->take(6)->get(),
+        ]);
     }
 
     public function index(Request $request)
@@ -18,7 +20,8 @@ class MedicineController extends Controller
         $medicines = Medicine::query()
             ->when($request->filled('q'), function ($query) use ($request) {
                 $keyword = '%' . $request->q . '%';
-                $query->where(fn ($w) => $w->where('name', 'like', $keyword)->orWhere('category', 'like', $keyword));
+                $query->where(fn ($w) => $w->where('name', 'like', $keyword)
+                    ->orWhere('category', 'like', $keyword));
             })
             ->orderBy('name')
             ->simplePaginate(12)
@@ -38,6 +41,8 @@ class MedicineController extends Controller
 
     public function info()
     {
-        return view('info', ['info' => PharmacyInfo::first()]);
+        return view('info', [
+            'info' => PharmacyInfo::first(),
+        ]);
     }
 }
