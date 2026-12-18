@@ -10,6 +10,9 @@ use Illuminate\Validation\ValidationException;
 
 class OrderController extends Controller
 {
+    // Membuat pesanan dari halaman detail obat.
+    // Stok dikurangi saat pesanan dibuat. File resep disimpan di disk 'local'
+    // (privat, storage/app/private) karena berisi data kesehatan.
     public function store(Request $request)
     {
         $data = $request->validate([
@@ -58,6 +61,7 @@ class OrderController extends Controller
         return redirect()->route('orders.mine')->with('success', 'Pesanan berhasil dibuat.');
     }
 
+    // Daftar pesanan milik pelanggan yang sedang login
     public function myOrders(Request $request)
     {
         $orders = $request->user()->orders()->with('items.medicine', 'prescription')->latest()->get();
