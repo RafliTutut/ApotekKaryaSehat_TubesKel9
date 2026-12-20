@@ -4,12 +4,14 @@ use App\Http\Controllers\Admin;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\MedicineController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [MedicineController::class, 'home'])->name('home');
 Route::get('/obat', [MedicineController::class, 'index'])->name('medicines.index');
 Route::get('/obat/{medicine}', [MedicineController::class, 'show'])->name('medicines.show');
 Route::get('/informasi-apotek', [MedicineController::class, 'info'])->name('pharmacy.info');
+Route::get('/profil', [ProfileController::class, 'show'])->middleware('auth')->name('profile');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -22,6 +24,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::post('/pesan', [OrderController::class, 'store'])->name('orders.store');
     Route::get('/pesanan-saya', [OrderController::class, 'myOrders'])->name('orders.mine');
+    Route::get('/pelacakan/{order}', [OrderController::class, 'track'])->middleware('auth')->name('orders.track');
 });
 
 Route::middleware(['auth', 'is_admin'])->prefix('admin')->name('admin.')->group(function () {

@@ -31,7 +31,6 @@ public function register(Request $request)
 $data = $request->validate([ 
 'name' => 'required|string|max:100', 
 'email' => 'required|email|unique:users', 
-'phone' => 'required|string|max:20', 
 'address' => 'nullable|string', 
 'password' => 'required|min:8|confirmed', 
 ]); 

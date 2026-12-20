@@ -45,6 +45,10 @@
             <span>Rp{{ number_format($order->total_price, 0, ',', '.') }}</span>
         </div>
 
+        <div style="margin: 14px 0;">
+            <a class="btn-aks-primary" href="{{ route('orders.track', $order) }}">Lacak Pesanan</a>
+        </div>
+
         @if ($order->prescription)
             <div class="aks-alert warning" style="margin-bottom: 0;">
                 <div>
