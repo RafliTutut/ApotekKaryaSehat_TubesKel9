@@ -64,4 +64,11 @@ class OrderController extends Controller
 
         return view('orders.mine', compact('orders'));
     }
+
+    public function track(Order $order)
+    {
+        abort_unless($order->user_id === auth()->id() || auth()->user()->role === 'admin', 403);
+
+        return view('orders.track', compact('order'));
+    }
 }

@@ -31,19 +31,24 @@ class DatabaseSeeder extends Seeder
         );
 
         $medicines = [
-            ['Paracetamol 500 mg', 'Analgesik', 8000, 100, false],
-            ['Vitamin C 500 mg', 'Vitamin', 15000, 50, false],
-            ['Amoxicillin 500 mg', 'Antibiotik', 12000, 40, true],
+            ['Paracetamol 500 mg',  'Analgesik',  4000,   100, false, 'landing-paracetamol.png',  'Strip 10 tablet. Penurun demam dan nyeri.'],
+            ['Vitamin C 1000 mg',   'Vitamin',    139400, 50,  false, 'landing-vitamin-c.png',    'Botol 30 tablet. Menjaga daya tahan tubuh.'],
+            ['Amoxicillin 500 mg',  'Antibiotik', 16500,  40,  true,  'landing-amoxicillin.png',  'Strip 10 kapsul. Antibiotik infeksi, wajib resep dokter.'],
+            ['Sirup Batuk Herbal',  'Herbal',     16000,  60,  false, 'landing-cough-syrup.png',  'Botol 100 ml. Meredakan batuk berdahak.'],
+            ['Ibuprofen 400 mg',    'Analgesik',  12000,  80,  false, 'landing-ibuprofen.png',    'Meredakan nyeri dan peradangan.'],
+            ['Azithromycin 500 mg', 'Antibiotik', 45000,  40,  true,  'landing-azithromycin.png', 'Antibiotik infeksi saluran napas, wajib resep dokter.'],
         ];
 
-        foreach ($medicines as [$name, $category, $price, $stock, $resep]) {
-            Medicine::firstOrCreate(
+        foreach ($medicines as [$name, $category, $price, $stock, $requiresPrescription, $image, $description]) {
+            Medicine::updateOrCreate(
                 ['name' => $name],
                 [
                     'category' => $category,
                     'price' => $price,
                     'stock' => $stock,
-                    'requires_prescription' => $resep,
+                    'requires_prescription' => $requiresPrescription,
+                    'image' => $image,
+                    'description' => $description,
                 ]
             );
         }
