@@ -1,4 +1,7 @@
 <div class="aks-card">
+    @if ($medicine->image)
+        <img class="aks-product-image" src="{{ asset('Images/apotek/' . $medicine->image) }}" alt="{{ $medicine->name }}" loading="lazy">
+    @endif
     <span class="aks-badge aks-badge-success">{{ $medicine->category }}</span>
     @if ($medicine->requires_prescription)
         <span class="aks-badge aks-badge-recipe">Wajib Resep</span>
