@@ -8,35 +8,71 @@
     <link rel="stylesheet" href="{{ asset('css/apotek.css') }}">
 </head>
 <body>
-    <nav class="aks-navbar">
-        <strong>Apotek Karya Sehat</strong>
-        <div class="aks-nav-links">
-            <a class="aks-nav-link {{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}">Beranda</a>
-            <a class="aks-nav-link {{ request()->routeIs('medicines.*') ? 'active' : '' }}" href="{{ route('medicines.index') }}">Katalog</a>
-            <a class="aks-nav-link {{ request()->routeIs('pharmacy.info') ? 'active' : '' }}" href="{{ route('pharmacy.info') }}">Info Apotek</a>
+        <header class="lp-header">
+    <div class="lp-header-inner">
+        <a href="{{ route('home') }}" class="lp-brand">
+            <img src="{{ asset('Images//apotek/logo.png') }}" alt="Logo Apotek Karya Sehat">
+            <span>
+                <strong>Apotek Karya Sehat</strong>
+                <em>We Serve With Love</em>
+            </span>
+        </a>
 
+        <nav class="lp-nav">
+            <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}">Beranda</a>
+            <a href="{{ route('medicines.index') }}" class="{{ request()->routeIs('medicines.*') ? 'active' : '' }}">Daftar Obat</a>
+            <a href="{{ route('pharmacy.info') }}" class="{{ request()->routeIs('pharmacy.info') ? 'active' : '' }}">Informasi Apotek</a>
+            <a href="{{ route('orders.mine') }}" class="{{ request()->routeIs('orders.*') ? 'active' : '' }}">Pesanan Saya</a>
+        </nav>
+
+        <div class="lp-header-actions">
             @auth
-                <a class="aks-nav-link" href="{{ route('orders.mine') }}">Pesanan Saya</a>
                 @if (auth()->user()->role === 'admin')
-                    <a class="aks-nav-link" href="{{ route('admin.dashboard') }}">Admin</a>
+                    <a href="{{ route('admin.dashboard') }}" class="lp-nav-plain">Admin</a>
                 @endif
+                <a href="{{ route('profile') }}" class="lp-user" style="text-decoration:none">
+                    <span class="lp-avatar">{{ strtoupper(mb_substr(auth()->user()->name, 0, 2)) }}</span>
+                    {{ auth()->user()->name }}
+                </a>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
-                    <button type="submit" class="btn-aks-outline">Keluar</button>
+                    <button type="submit" class="lp-logout">Keluar</button>
                 </form>
             @else
-                <a class="btn-aks-primary" href="{{ route('login') }}">Masuk</a>
+                <a href="{{ route('login') }}" class="lp-btn-login">Masuk / Daftar</a>
             @endauth
         </div>
-    </nav>
+    </div>
+</header>
 
     <main class="aks-container">
         @include('layouts.messages')
         @yield('content')
     </main>
 
-    <footer class="aks-footer">
-        <p class="aks-slogan">We Serve With Love, Melayani Sejak 1999</p>
-    </footer>
+    <footer class="lp-footer">
+    <div class="lp-footer-inner">
+        <div>
+            <h4>Apotek Karya Sehat</h4>
+            <p class="lp-footer-slogan">“We Serve With Love” — Sejak 1999</p>
+            <p class="lp-footer-small">Apotek koperasi terpercaya dengan layanan tebus resep dokter dan konsultasi apoteker berlisensi.</p>
+        </div>
+        <div>
+            <h4>Navigasi Cepat</h4>
+            <ul>
+                <li><a href="{{ route('home') }}">Beranda</a></li>
+                <li><a href="{{ route('medicines.index') }}">Daftar &amp; Pencarian Obat</a></li>
+                <li><a href="{{ route('pharmacy.info') }}">Jam Operasional &amp; Lokasi</a></li>
+                <li><a href="{{ route('orders.mine') }}">Pelacakan Pesanan</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Hubungi Kami</h4>
+            <p class="lp-footer-small">Jl. Jend. Sudirman No. 07, Berkoh, Kec. Purwokerto Sel., Kabupaten Banyumas</p>
+            <p class="lp-footer-small">Buka Setiap Hari<br>Senin–Sabtu: 07.00–22.00 WIB<br>Minggu: 07.00–21.00 WIB</p>
+            <p class="lp-footer-small">WhatsApp / Telegram: +62 811-2607-114</p>
+        </div>
+    </div>
+</footer>
 </body>
 </html>
