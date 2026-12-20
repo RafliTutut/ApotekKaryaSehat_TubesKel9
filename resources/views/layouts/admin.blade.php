@@ -25,7 +25,7 @@
     <aside class="adm-sidebar">
         <div>
             <a href="{{ route('admin.dashboard') }}" class="adm-brand">
-                <img src="{{ asset('images/logo.png') }}" alt="Logo">
+                <img src="{{ asset('Images/apotek/logo.png') }}" alt="Logo">
                 <span><strong>Apotek Karya Sehat</strong><em>Panel Admin</em></span>
             </a>
             <nav class="adm-nav">
